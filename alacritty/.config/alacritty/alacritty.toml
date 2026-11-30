@@ -2,10 +2,18 @@
 import = [ "~/.config/alacritty/themes/kanagawa_wave.toml" ]
 
 [window]
-padding = { x = 3, y = 3 }
+padding = { x = 4, y = 4 }
 dynamic_padding = true
 opacity = 0.95
 
 [font]
 normal.family = "Maple Mono Normal NF"
 size = 12
+
+[mouse]
+hide_when_typing = true
+
+[keyboard]
+bindings = [
+{ key = "N", mods = "Control|Shift", action = "CreateNewWindow" },
+]

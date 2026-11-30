@@ -45,8 +45,8 @@ vim.opt.splitkeep = "screen"
 -- others
 vim.opt.undofile = true
 vim.opt.swapfile = false
-vim.opt.scrolloff = 10
-vim.opt.sidescrolloff = 10
+vim.opt.scrolloff = 8
+vim.opt.sidescrolloff = 8
 vim.opt.timeout = false
 vim.opt.diffopt:append("algorithm:histogram")
 vim.opt.confirm = true
