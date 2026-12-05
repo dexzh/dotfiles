@@ -2,6 +2,7 @@ return {
     "lewis6991/gitsigns.nvim",
     event = "VeryLazy",
     opts = {
+        signcolumn = false,
         signs = {
             add = { text = "▎" },
             change = { text = "▎" },
@@ -18,5 +19,8 @@ return {
             changedelete = { text = "▎" },
             untracked = { text = "┆" },
         },
+    },
+    keys = {
+        { "<leader>G", "<cmd>Gitsigns toggle_signs<cr>", desc = "Toggle GitSigns" },
     },
 }

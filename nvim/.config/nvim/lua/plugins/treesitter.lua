@@ -16,7 +16,7 @@ return {
 
         if vim.iter(parsers):any(is_missing) then
             if vim.fn.executable("tree-sitter") == 1 then
-                ts.install(vim.iter(parsers):filter(is_missing):totable())
+                ts.install(parsers)
             else
                 vim.notify(
                     "[nvim-treesitter]: `tree-sitter` cli not found, missing parsers cannot be installed",

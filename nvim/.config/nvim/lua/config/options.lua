@@ -9,10 +9,10 @@ vim.g.loaded_ruby_provider = 0
 -- ui
 vim.opt.number = true
 vim.opt.relativenumber = true
-vim.opt.cursorline = true
-vim.opt.cursorlineopt = "number"
+-- vim.opt.cursorline = true
+-- vim.opt.cursorlineopt = "number"
 vim.opt.showmode = false
-vim.opt.signcolumn = "yes"
+-- vim.opt.signcolumn = "yes"
 vim.opt.winborder = "single"
 vim.opt.laststatus = 3
 vim.opt.list = true

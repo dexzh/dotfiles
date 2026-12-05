@@ -86,12 +86,6 @@ vim.api.nvim_create_autocmd("FileType", {
     callback = function() vim.opt_local.conceallevel = 0 end,
 })
 
-vim.api.nvim_create_autocmd("FileType", {
-    group = augroup("concealcursor"),
-    pattern = "markdown",
-    callback = function() vim.opt_local.concealcursor = "nc" end,
-})
-
 -- change comment symbol for ini and gitconfig files
 vim.api.nvim_create_autocmd("FileType", {
     group = augroup("comment_symbol"),

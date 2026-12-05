@@ -19,9 +19,6 @@ return {
         },
         indent = { enabled = false },
         input = { enabled = true },
-        -- quickfile = { enabled = true },
-        -- scope = { enabled = true },
-        -- statuscolumn = { enabled = true },
         toggle = { notify = false },
     },
     init = function()
