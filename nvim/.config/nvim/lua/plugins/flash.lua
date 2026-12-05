@@ -2,7 +2,7 @@ return {
     "folke/flash.nvim",
     event = "VeryLazy",
     opts = {
-        jump = { autojump = true },
+        -- jump = { autojump = true },
         label = { uppercase = false },
         highlight = { backdrop = false },
         modes = {
@@ -18,7 +18,6 @@ return {
             prefix = { { " ", "FlashPromptIcon" } },
         },
     },
-    -- stylua: ignore
     keys = {
         { "s", mode = { "n", "x", "o" }, function() require("flash").jump() end, desc = "Flash" },
     },

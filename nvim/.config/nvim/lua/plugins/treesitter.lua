@@ -12,9 +12,7 @@ return {
 
         local ts = require("nvim-treesitter")
         local installed = ts.get_installed()
-        local is_missing = function(p)
-            return not vim.list_contains(installed, p)
-        end
+        local is_missing = function(p) return not vim.list_contains(installed, p) end
 
         if vim.iter(parsers):any(is_missing) then
             if vim.fn.executable("tree-sitter") == 1 then
@@ -33,9 +31,7 @@ return {
                 local bufnr = args.buf
 
                 local lang = vim.treesitter.language.get_lang(ft) or ft
-                if not vim.treesitter.language.add(lang) then
-                    return
-                end
+                if not vim.treesitter.language.add(lang) then return end
 
                 vim.treesitter.start(bufnr, lang)
             end,

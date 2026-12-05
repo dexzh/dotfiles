@@ -12,7 +12,6 @@ return {
             end
 
             return {
-                TelescopeBorder = { bg = "none" },
                 Pmenu = { bg = theme.ui.bg_p1, fg = theme.ui.shade0 },
                 PmenuSel = { bg = theme.ui.bg_p2, fg = "none" },
                 PmenuSbar = { bg = theme.ui.bg_m1 },
@@ -23,6 +22,8 @@ return {
                 DiagnosticVirtualTextHint = makeDiagnosticColor(theme.diag.hint),
                 WinSeparator = { fg = theme.ui.float.fg_border },
                 IblIndent = { fg = theme.ui.bg_p1 },
+                SnacksIndent = { fg = theme.ui.bg_p1 },
+                SnacksIndentScope = { fg = theme.ui.bg_p2 },
                 DiagnosticUnnecessary = {},
                 ["@string.special.url"] = { undercurl = false },
                 ["@lsp.type.const"] = { link = "@lsp" },

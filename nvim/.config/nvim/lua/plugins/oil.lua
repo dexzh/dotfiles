@@ -5,9 +5,7 @@ return {
     opts = {
         view_options = {
             show_hidden = true,
-            is_always_hidden = function(name)
-                return name == ".."
-            end,
+            is_always_hidden = function(name) return name == ".." end,
         },
         cleanup_delay_ms = 0,
         use_default_keymaps = false,
@@ -23,7 +21,5 @@ return {
     keys = {
         { "-", "<cmd>Oil<cr>", desc = "Oil" },
     },
-    init = function()
-        vim.g.loaded_netrwPlugin = 1
-    end,
+    init = function() vim.g.loaded_netrwPlugin = 1 end,
 }

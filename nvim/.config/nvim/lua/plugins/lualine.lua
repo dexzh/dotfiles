@@ -31,9 +31,7 @@ return {
                     icon_only = true,
                     separator = "",
                     padding = { left = 1, right = 0 },
-                    fmt = function(str)
-                        return (str == nil or str == "") and " " or str
-                    end,
+                    fmt = function(str) return (str == nil or str == "") and " " or str end,
                 },
                 {
                     "filename",

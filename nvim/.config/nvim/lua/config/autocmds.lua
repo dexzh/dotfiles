@@ -1,6 +1,4 @@
-local function augroup(name)
-    return vim.api.nvim_create_augroup(name, { clear = true })
-end
+local function augroup(name) return vim.api.nvim_create_augroup(name, { clear = true }) end
 
 -- highlight on yank
 vim.api.nvim_create_autocmd("TextYankPost", {
@@ -30,15 +28,11 @@ vim.api.nvim_create_autocmd("BufReadPost", {
     callback = function(event)
         local exclude = { "gitcommit" }
         local buf = event.buf
-        if vim.tbl_contains(exclude, vim.bo[buf].filetype) or vim.b[buf].lazyvim_last_loc then
-            return
-        end
+        if vim.tbl_contains(exclude, vim.bo[buf].filetype) or vim.b[buf].lazyvim_last_loc then return end
         vim.b[buf].lazyvim_last_loc = true
         local mark = vim.api.nvim_buf_get_mark(buf, '"')
         local lcount = vim.api.nvim_buf_line_count(buf)
-        if mark[1] > 0 and mark[1] <= lcount then
-            pcall(vim.api.nvim_win_set_cursor, 0, mark)
-        end
+        if mark[1] > 0 and mark[1] <= lcount then pcall(vim.api.nvim_win_set_cursor, 0, mark) end
     end,
 })
 
@@ -82,40 +76,30 @@ vim.api.nvim_create_autocmd("FileType", {
 vim.api.nvim_create_autocmd("FileType", {
     group = augroup("man_unlisted"),
     pattern = "man",
-    callback = function(event)
-        vim.bo[event.buf].buflisted = false
-    end,
+    callback = function(event) vim.bo[event.buf].buflisted = false end,
 })
 
 -- fix conceallevel for json files
 vim.api.nvim_create_autocmd("FileType", {
     group = augroup("json_conceal"),
     pattern = { "json", "jsonc", "json5" },
-    callback = function()
-        vim.opt_local.conceallevel = 0
-    end,
+    callback = function() vim.opt_local.conceallevel = 0 end,
 })
 
 vim.api.nvim_create_autocmd("FileType", {
     group = augroup("concealcursor"),
     pattern = "markdown",
-    callback = function()
-        vim.opt_local.concealcursor = "nc"
-    end,
+    callback = function() vim.opt_local.concealcursor = "nc" end,
 })
 
 -- change comment symbol for ini and gitconfig files
 vim.api.nvim_create_autocmd("FileType", {
     group = augroup("comment_symbol"),
     pattern = { "dosini", "gitconfig" },
-    callback = function()
-        vim.opt_local.commentstring = "# %s"
-    end,
+    callback = function() vim.opt_local.commentstring = "# %s" end,
 })
 
 vim.api.nvim_create_autocmd("FileType", {
     group = augroup("formatoptions"),
-    callback = function()
-        vim.opt_local.formatoptions:remove("o")
-    end,
+    callback = function() vim.opt_local.formatoptions:remove("o") end,
 })

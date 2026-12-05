@@ -3,7 +3,6 @@ set -gx EDITOR nvim
 set -gx MANPAGER "nvim +Man!"
 set -gx PACMAN_AUTH doas
 set -gx SSH_AUTH_SOCK $XDG_RUNTIME_DIR/ssh-agent.socket
-set -gx RIPGREP_CONFIG_PATH ~/.config/ripgrep/config
 set -gx GOPATH ~/.local/share/go/
 fish_add_path -g ~/.local/bin/ ~/.cargo/bin/ $GOPATH/bin/
 
@@ -43,3 +42,4 @@ end
 
 # aliases and abbrs
 alias l "eza -MF --group-directories-first --smart-group"
+abbr n nvim

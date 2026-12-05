@@ -13,7 +13,7 @@ vim.opt.cursorline = true
 vim.opt.cursorlineopt = "number"
 vim.opt.showmode = false
 vim.opt.signcolumn = "yes"
-vim.opt.winborder = "solid"
+vim.opt.winborder = "single"
 vim.opt.laststatus = 3
 vim.opt.list = true
 vim.opt.listchars = { tab = "  ", trail = "·" }
@@ -53,9 +53,7 @@ vim.opt.confirm = true
 
 -- built-in plugins
 vim.cmd("packadd nohlsearch")
-vim.schedule(function()
-    vim.cmd("packadd nvim.undotree")
-end)
+vim.schedule(function() vim.cmd("packadd nvim.undotree") end)
 
 -- new massage pager
 -- require("vim._core.ui2").enable()
