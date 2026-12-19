@@ -2,7 +2,7 @@ return {
     "lewis6991/gitsigns.nvim",
     event = "VeryLazy",
     opts = {
-        signcolumn = false,
+        -- signcolumn = false,
         signs = {
             add = { text = "▎" },
             change = { text = "▎" },

@@ -26,7 +26,7 @@ set -g async_prompt_functions _pure_prompt_git
 set -g pure_color_primary cyan
 set -g pure_color_success white
 set -g pure_enable_single_line_prompt true
-set -g pure_symbol_prompt "\$"
+# set -g pure_symbol_prompt "\$"
 set -g pure_show_jobs true
 
 set -g fish_greeting ""
@@ -38,6 +38,16 @@ end
 function take
     mkdir -p $argv
     cd $argv
+end
+
+fish_vi_key_bindings
+
+function fish_user_key_bindings
+    bind -M insert \cf forward-char
+    bind -M insert \cp up-or-search
+    bind -M insert \cn down-or-search
+    bind -M insert \ca beginning-of-line
+    bind -M insert \ce end-of-line
 end
 
 # aliases and abbrs
