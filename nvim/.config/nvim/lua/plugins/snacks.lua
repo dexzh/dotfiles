@@ -12,7 +12,7 @@ return {
                 easing = "linear",
             },
             animate_repeat = {
-                delay = 150,
+                delay = 50,
                 duration = { step = 6, total = 40 },
                 easing = "linear",
             },
@@ -31,5 +31,15 @@ return {
                 -- snacks.toggle.indent():map("<leader>i")
             end,
         })
+
+        package.loaded["snacks.image"] = {
+            setup = function() end,
+            supports = function() return false end,
+            supports_file = function() return false end,
+            supports_terminal = function() return false end,
+            buf = { attach = function() end },
+            doc = { attach = function() end },
+        }
+        package.loaded["snacks.image.buf"] = { attach = function() end }
     end,
 }

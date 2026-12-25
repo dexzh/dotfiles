@@ -5,8 +5,10 @@ return {
         formatters_by_ft = {
             lua = { "stylua" },
             python = { "ruff_format", "ruff_organize_imports" },
-            -- go = { "gofumpt", "goimports" },
             rust = { "rustfmt" },
+            -- c = { "clang-format" },
+            -- cpp = { "clang-format" },
+            -- go = { "gofumpt", "goimports" },
         },
         format_on_save = function(bufnr)
             if vim.g.disable_autoformat or vim.b[bufnr].disable_autoformat then return end

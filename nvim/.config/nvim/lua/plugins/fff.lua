@@ -8,6 +8,7 @@ return {
     opts = {
         prompt = "$ ",
         prompt_vim_mode = true,
+        wrap_around = true,
         layout = {
             prompt_position = "top",
             border = "single",

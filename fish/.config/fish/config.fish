@@ -26,7 +26,6 @@ set -g async_prompt_functions _pure_prompt_git
 set -g pure_color_primary cyan
 set -g pure_color_success white
 set -g pure_enable_single_line_prompt true
-# set -g pure_symbol_prompt "\$"
 set -g pure_show_jobs true
 
 set -g fish_greeting ""
