@@ -1,6 +1,6 @@
 return {
     "mrcjkb/rustaceanvim",
-    enabled = false,
+    -- enabled = false,
     version = "*",
     init = function()
         vim.g.rustaceanvim = {

@@ -5,7 +5,7 @@ return {
         -- stylua: ignore
         local parsers = {
             "c", "lua", "markdown", "query", "vim", "vimdoc",
-            "go", "python", "rust", "cpp", "typescript", "javascript",
+            "go", "python", "rust", "zig", "cpp", "typescript", "javascript",
             "html", "css", "json", "toml", "yaml", "ini", "kdl", "sql",
             "bash", "fish",
         }

@@ -27,7 +27,10 @@ require("lazy").setup({
         { import = "plugins" },
     },
     rocks = { enabled = false },
-    ui = { backdrop = 100 },
+    ui = {
+        backdrop = 100,
+        wrap = false,
+    },
     install = { colorscheme = { "kanagawa" } },
     checker = {
         enabled = false,

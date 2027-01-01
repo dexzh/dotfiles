@@ -1,3 +1,6 @@
+status is-interactive
+or exit
+
 # variables
 set -gx EDITOR nvim
 set -gx MANPAGER "nvim +Man!"

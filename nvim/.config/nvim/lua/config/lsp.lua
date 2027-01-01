@@ -1,7 +1,7 @@
 vim.diagnostic.config({
     severity_sort = true,
-    virtual_text = true,
     signs = false,
+    -- virtual_text = true,
 })
 
 -- enable inlay hints by default
@@ -30,7 +30,7 @@ vim.lsp.enable({
     "lua_ls",
     "ruff",
     "ty",
-    "rust_glancer",
+    -- "rust_glancer",
     -- "clangd",
     -- "gopls",
 })
@@ -41,5 +41,23 @@ vim.lsp.config("rust_glancer", {
             onStartup = true,
             command = "clippy",
         },
+    },
+    capabilities = {
+        experimental = { serverStatusNotification = true },
+    },
+    handlers = {
+        ["experimental/serverStatus"] = function(_, result, ctx)
+            if not result.quiescent then return end
+
+            local client = vim.lsp.get_client_by_id(ctx.client_id)
+            if not client then return end
+
+            for bufnr in pairs(client.attached_buffers) do
+                if vim.lsp.inlay_hint.is_enabled({ bufnr = bufnr }) then
+                    vim.lsp.inlay_hint.enable(false, { bufnr = bufnr })
+                    vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
+                end
+            end
+        end,
     },
 })
