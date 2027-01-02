@@ -28,7 +28,7 @@ return {
             callback = function()
                 local snacks = require("snacks")
                 snacks.toggle.animate():map("<leader>a")
-                -- snacks.toggle.indent():map("<leader>i")
+                snacks.toggle.indent():map("<leader>i")
             end,
         })
 
