@@ -33,13 +33,7 @@ return {
         })
 
         package.loaded["snacks.image"] = {
-            setup = function() end,
-            supports = function() return false end,
-            supports_file = function() return false end,
             supports_terminal = function() return false end,
-            buf = { attach = function() end },
-            doc = { attach = function() end },
         }
-        package.loaded["snacks.image.buf"] = { attach = function() end }
     end,
 }
