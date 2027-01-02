@@ -1,3 +1,11 @@
+-- rust-analyzer is enabled by rustaceanvim
+vim.lsp.enable({
+    "lua_ls",
+    "ruff",
+    "ty",
+    -- "rust_glancer",
+})
+
 vim.diagnostic.config({
     severity_sort = true,
     signs = false,
@@ -24,40 +32,3 @@ vim.keymap.set(
 vim.keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "LSP goto definition" })
 vim.keymap.set("n", "gl", vim.diagnostic.open_float, { desc = "floating LSP diagnostic window" })
 -- vim.keymap.set("n", "gq", vim.diagnostic.setqflist, { desc = "LSP diagnostics list" })
-
--- rust-analyzer is enabled by rustaceanvim
-vim.lsp.enable({
-    "lua_ls",
-    "ruff",
-    "ty",
-    -- "rust_glancer",
-    -- "clangd",
-    -- "gopls",
-})
-vim.lsp.config("rust_glancer", {
-    init_options = {
-        diagnostics = {
-            onSave = true,
-            onStartup = true,
-            command = "clippy",
-        },
-    },
-    capabilities = {
-        experimental = { serverStatusNotification = true },
-    },
-    handlers = {
-        ["experimental/serverStatus"] = function(_, result, ctx)
-            if not result.quiescent then return end
-
-            local client = vim.lsp.get_client_by_id(ctx.client_id)
-            if not client then return end
-
-            for bufnr in pairs(client.attached_buffers) do
-                if vim.lsp.inlay_hint.is_enabled({ bufnr = bufnr }) then
-                    vim.lsp.inlay_hint.enable(false, { bufnr = bufnr })
-                    vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
-                end
-            end
-        end,
-    },
-})
